@@ -40,7 +40,7 @@ J2=dict(ref='J2',val='LED+',fp='XFCN_TS34031',LCSC='C481441',MPN='TS34031',Manuf
 J3=dict(ref='J3',val='NTC',fp='JST_PH_S2B-PH-SM4-TB',LCSC='C54582899',MPN='XY-S2B-PH-SM4-TB',Manufacturer='XYECONN',x=5.2,y=54.0,rot=270)
 TH=dict(ref='TH1',val='10k NTC B3380',fp='R_0402_1005Metric',LCSC='C77131',MPN='NCP15XH103F03RC',Manufacturer='muRata',x=9.1,y=59.7,rot=90)
 HEAD=3.8; HO=HEAD/2+.1        # M2 pan head; hole centre leaves 0.1 mm of board outside the head
-HOLES=[(x,y) for y in (HO,BH-HO) for x in (HO,B/2,B-HO)]; HKO=HEAD/2+.2   # copper keep-out radius
+HOLES=[(x,y) for y in (HO,BH-HO) for x in (HO,B/2,B-HO)]; HKO=2.75   # copper keep-out radius: clears a 5 mm M2 washer
 FIDS=[(8.2,70.0),(155.5,12.0),(5.2,38.0)]
 RING=dict(inset=5.8,section=1.5,r=10.0)   # assumed O-ring centreline from board edge
 WET=RING['inset']+RING['section']/2+.25   # assumed cooled area starts here
