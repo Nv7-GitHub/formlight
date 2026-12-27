@@ -1,0 +1,301 @@
+(footprint "L_Fangcheng_FC-SE2918"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Fangcheng FC-SE2918 flat wire inductor, 28x27.9x18mm max, datasheet land pattern. Pad 3 is a N/C support pad: solder it, connect to nothing. 3D model is Coilcraft SER2918H (same outline)")
+	(tags "inductor")
+	(property "Reference" "REF**"
+		(at 0 -13 0)
+		(layer "F.SilkS")
+		(uuid "d7e50254-03ab-4697-8eea-0e7682928286")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "L_Fangcheng_FC-SE2918"
+		(at 0 19 0)
+		(layer "F.Fab")
+		(uuid "e46f41e8-597f-4846-9bb6-4ac354a650ee")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "0fa183e8-1532-43a1-bb7d-124308d1ec31")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "fc0c2224-9da1-4801-be36-2bbde368e163")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -14.11 -9.96)
+		(end -14.11 9.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "17e591c7-011a-4c96-9236-1d940b4d6ed0")
+	)
+	(fp_line
+		(start -14.11 -9.96)
+		(end -3.3 -9.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5bce2164-9340-4c81-83e3-e8a5632d93ba")
+	)
+	(fp_line
+		(start -14.11 9.96)
+		(end 14.11 9.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aebfcc95-cc45-4a87-8ce6-6d4b6d1ff098")
+	)
+	(fp_line
+		(start 3.3 -9.96)
+		(end 14.11 -9.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "03588c8e-c17f-4358-a201-d613a3a0c8ec")
+	)
+	(fp_line
+		(start 14.11 -9.96)
+		(end 14.11 9.96)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "38ef3577-86be-4fd0-8c28-35c7f9c3e8ac")
+	)
+	(fp_line
+		(start -14.25 -10.1)
+		(end -3.25 -10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bac82285-2099-4be7-9eb7-1e9fb4180dd0")
+	)
+	(fp_line
+		(start -14.25 10.1)
+		(end -14.25 -10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f90620e4-4313-4ce8-bd1e-b156c19fee76")
+	)
+	(fp_line
+		(start -7.97 10.1)
+		(end -14.25 10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "cb424bf8-f76b-408f-8e82-95e4e3f881c6")
+	)
+	(fp_line
+		(start -7.97 17.25)
+		(end -7.97 10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "51e10fe6-419f-48e1-b4b7-f2ed2560fd75")
+	)
+	(fp_line
+		(start -3.25 -11.75)
+		(end 3.25 -11.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ff5328e9-9275-4346-843c-b7a86f91f621")
+	)
+	(fp_line
+		(start -3.25 -10.1)
+		(end -3.25 -11.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "83413bc5-7411-4b20-90ae-ace6bcb24a1e")
+	)
+	(fp_line
+		(start 3.25 -11.75)
+		(end 3.25 -10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "065fb3f4-3c1a-4238-8405-407fd0b77b21")
+	)
+	(fp_line
+		(start 3.25 -10.1)
+		(end 14.25 -10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9e27b657-0c9d-4311-a512-59eb85d1f5fd")
+	)
+	(fp_line
+		(start 7.97 10.1)
+		(end 7.97 17.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f9943757-6b2d-40e0-9047-728d29651aef")
+	)
+	(fp_line
+		(start 7.97 17.25)
+		(end -7.97 17.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "ac9a06ca-c86d-4f19-a572-e90a1e5d995f")
+	)
+	(fp_line
+		(start 14.25 -10.1)
+		(end 14.25 10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b3b62d6c-bdd2-46fa-873a-44082cef031d")
+	)
+	(fp_line
+		(start 14.25 10.1)
+		(end 7.97 10.1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c31776c0-0736-4f3a-b228-bc926c1b09de")
+	)
+	(fp_rect
+		(start -14 -9.85)
+		(end 14 9.85)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "abde24d5-0213-421e-b36d-dbd27a556466")
+	)
+	(fp_rect
+		(start -7.115 9.85)
+		(end -3.315 16.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "643c7359-0329-43cd-b630-cb7bc69e57ea")
+	)
+	(fp_rect
+		(start 3.315 9.85)
+		(end 7.115 16.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "fc48f5bd-7f0e-4679-bccf-1185d4deb981")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "31f297d0-c6d3-47cb-b46f-cfd4b05d5fa5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -5.215 14)
+		(size 5 6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "05183b4a-78c3-440e-9a48-b8bceeef8f1b")
+	)
+	(pad "2" smd roundrect
+		(at 5.215 14)
+		(size 5 6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.05)
+		(uuid "269e236e-ee2b-4f75-97e3-01e8d31b6501")
+	)
+	(pad "3" smd roundrect
+		(at 0 -8.75)
+		(size 6 5.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.04545)
+		(uuid "214dc47f-266b-409d-81bb-8cfcf8d75a72")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/3dmodels/SER2918H-103KL.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -90 0 0)
+		)
+	)
+)

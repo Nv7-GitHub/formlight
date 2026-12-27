@@ -1,0 +1,133 @@
+(footprint "R_Shunt_2512_Milliohm_HoYLR_3mR"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Milliohm HoYLR2512 3mOhm shunt, datasheet land pattern A4.0 L4.1 B2.1. Take Kelvin traces from the inner pad edges")
+	(tags "shunt")
+	(property "Reference" "REF**"
+		(at 0 -3 0)
+		(layer "F.SilkS")
+		(uuid "5323a21a-bebd-4e57-b6d1-6928abe272c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_Shunt_2512_Milliohm_HoYLR_3mR"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "b87b4236-b22d-45c6-a433-cdcd2b1f05e8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2affc1ba-0866-4d7f-886c-7ed0e9570126")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1aa74c54-5234-4a6e-a916-907e335d7486")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -1.9 -1.75)
+		(end 1.9 -1.75)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2602cd22-478d-4347-9bff-f8f54533ff46")
+	)
+	(fp_line
+		(start -1.9 1.75)
+		(end 1.9 1.75)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d3090cf8-ff40-404a-810d-fbd4353b1699")
+	)
+	(fp_rect
+		(start -4.4 -2.25)
+		(end 4.4 2.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "69380f04-d7cb-492f-b5e6-e4f36959db56")
+	)
+	(fp_rect
+		(start -3.2 -1.6)
+		(end 3.2 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "d2bc5485-b381-451d-99cf-c5a9f31850c7")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "ef183f55-023c-4a7b-9ba7-4f46afbe72de")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -3.1 0)
+		(size 2.1 4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.119)
+		(uuid "626edc7c-acbe-4cbe-879c-ede93cdeda1e")
+	)
+	(pad "2" smd roundrect
+		(at 3.1 0)
+		(size 2.1 4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.119)
+		(uuid "71551111-e17a-4af8-acdc-069f7d9215fa")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
