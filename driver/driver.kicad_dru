@@ -1,0 +1,5 @@
+(version 1)
+# M3 pads are 6.4 mm wide and sit 3.2 mm from both edges by design, so they reach the edge. They have no net.
+(rule "M3 pads reach the board edge"
+  (condition "A.memberOfFootprint('H*') || B.memberOfFootprint('H*')")
+  (constraint edge_clearance (min -0.05mm)))

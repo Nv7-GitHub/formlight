@@ -114,7 +114,7 @@ for i,y in enumerate((74,84)):
 rail('+3.3VA',42,71); part(RES+'0402,10kΩ','R35',42,72.5); part('NTC','TH1',42,75.5,at=(1.3,-.5)); gnd(42,77); W((42,74),(56,74)); part(CAP+'0402,100nF','C48',48,75.5); gnd(48,77); L('NTC_DRV',56,74,True); text('All 10kΩ B3380',40,83)
 # ---------------- mounting, ERC flags
 for i in range(4): part('HOLE',f'H{i+1}',10+i*2.5,94.5,bom=False,at=(0,-1.9),just='c',showval=False)
-W((10,95.5),(17.5,95.5)); gnd(17.5,95.5)
+for i in range(4): nc(10+i*2.5,95.5)   # screws stay isolated: no net on the mounting holes
 for i in range(3): part('FID',f'FID{i+1}',10+i*3.5,102,bom=False,at=(0,-1.5),just='c',showval=False)
 box('ERC FLAGS',22,92,42,15)
 for i,n in enumerate(('+BATT','+5V','+3.3VA','GND')): x=26+i*7; rail(n,x,97) if n!='GND' else gnd(x,97); W((x,97),(x+3,97)); part('power:PWR_FLAG','_',x+3,97)
