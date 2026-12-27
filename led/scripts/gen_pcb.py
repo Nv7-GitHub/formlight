@@ -20,7 +20,7 @@ def place(fpn,ref,val,x,y,rot,m,fields):
         if p.GetNumber() not in ('','MP'): p.SetNet(nets[pin[f'{ref}.{p.GetNumber()}']])
     for k,v in fields.items(): fp.SetField(k,v); q=fp.GetField(k); q.SetVisible(False); q.SetLayer(P.F_Fab)
     return fp
-for ref,s,i,x,y,a in leds(): place('OSRAM_E3030_GW-QSLPS1',ref,'GW QSLPS1.PM 5000K',x,y,a,s//53,dict(LCSC=LCSC,MPN=MPN,Manufacturer='ams OSRAM'))
+for ref,s,i,x,y,a in leds(): place('OSRAM_E3030_GW-QSLPS1',ref,'GW QSLPS1.PM 5000K',x,y,a,s//53,{**dict(LCSC=LCSC,MPN=MPN,Manufacturer='ams OSRAM'),'FT Rotation Offset':'180','FT Position Offset':'0.26,0'})   # JLC's library part is turned 180 and its origin is 0.26 mm off centre
 part={}
 for d in (J1,J2,J3,TH): part[d['ref']]=place(d['fp'],d['ref'],d['val'],d['x'],d['y'],d['rot'],None,{k:d[k] for k in ('LCSC','MPN','Manufacturer')})
 for n,pts in json.load(open('build/copper.json')):
