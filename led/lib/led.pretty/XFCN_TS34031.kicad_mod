@@ -1,0 +1,119 @@
+(footprint "XFCN_TS34031"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "XFCN TS34031 M3 SMD screw terminal, 50 A, datasheet A1 land pattern (2.46-6.51 mm) extended 0.46 mm inward for the heel")
+	(property "Reference" "REF**"
+		(at 0 -4.4 0)
+		(layer "F.Fab")
+		(uuid "e67dd7b2-2863-41c3-b100-0e5521c575ce")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TS34031"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9264971e-a099-417a-a343-d36528cc4e5b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "df89b880-df6a-491a-8904-45b0ed64218d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9c74741a-b5b9-4df0-bd6f-1c5cc5a24992")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -6.8 -3.7)
+		(end 6.8 3.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7398bc23-4e4e-4f67-b07b-5e4c28642450")
+	)
+	(fp_rect
+		(start -5.4 -3.05)
+		(end 5.4 3.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a62338ec-8621-4751-844d-21d9e44e6975")
+	)
+	(pad "1" smd rect
+		(at -4.255 -2.05)
+		(size 4.51 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(uuid "ec14d09e-af65-4bd8-8850-8be84a4db288")
+	)
+	(pad "1" smd rect
+		(at -4.255 2.05)
+		(size 4.51 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(uuid "f754d1dd-3d6a-485d-af4c-d203e479e7d9")
+	)
+	(pad "1" smd rect
+		(at 4.255 -2.05)
+		(size 4.51 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(uuid "360b446c-462a-4df8-9720-55245cb1b044")
+	)
+	(pad "1" smd rect
+		(at 4.255 2.05)
+		(size 4.51 3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(uuid "e23b101a-46f0-4ef4-addb-6bd5a0973fd8")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/3dmodels/XFCN_TS34031.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

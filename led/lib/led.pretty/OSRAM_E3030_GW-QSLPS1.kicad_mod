@@ -1,0 +1,239 @@
+(footprint "OSRAM_E3030_GW-QSLPS1"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "OSCONIQ E 3030, datasheet v1.1 p.16 land pattern. Pad 1 = K (large), pad 2 = A")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "55acc92f-9ea2-41f9-941d-f82fc7f4c0db")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.08)
+			)
+		)
+	)
+	(property "Value" "E3030"
+		(at 0 0.9 0)
+		(layer "F.Fab")
+		(uuid "9154d507-7454-42a1-9549-6cf2cdf24020")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "00903ebe-0e4e-428e-ad1e-ce481a6f0bd0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9436c537-61df-42fa-bc86-4d9c8f7bac64")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center -1.7 -1.25)
+		(end -1.6 -1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "8a13fd26-7600-4ba6-ad52-6bd7e5c9b87f")
+	)
+	(fp_rect
+		(start -1.86 -1.55)
+		(end 1.86 1.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9c00b672-11bb-43be-8314-24995d37aa00")
+	)
+	(fp_poly
+		(pts
+			(xy -1.5 -0.9) (xy -0.9 -1.5) (xy 1.5 -1.5) (xy 1.5 1.5) (xy -1.5 1.5)
+		)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5c5bb14f-69a2-4617-8677-064da3051fd1")
+	)
+	(pad "" smd custom
+		(at -1.2 -0.45)
+		(size 0.3 0.3)
+		(layers "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.35 0.3) (xy 0.35 -0.65) (xy -0.3 -0.65) (xy -0.3 -0.25) (xy -0.6 -0.25) (xy -0.6 0.3)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "9135375b-0e74-48de-b03a-802b32646ec1")
+	)
+	(pad "" smd custom
+		(at -1.2 0.45)
+		(size 0.3 0.3)
+		(layers "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.35 -0.3) (xy 0.35 0.65) (xy -0.3 0.65) (xy -0.3 0.25) (xy -0.6 0.25) (xy -0.6 -0.3)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "8a3cfa05-77d0-4d81-b417-cb17007c5f09")
+	)
+	(pad "" smd rect
+		(at -0.245 -0.625)
+		(size 0.65 0.95)
+		(layers "F.Paste")
+		(uuid "4533608d-b5e6-4792-8a4f-de70e1568ceb")
+	)
+	(pad "" smd rect
+		(at -0.245 0.625)
+		(size 0.65 0.95)
+		(layers "F.Paste")
+		(uuid "1082193d-f630-47e6-9a64-dd0798652799")
+	)
+	(pad "" smd custom
+		(at 1.2 -0.45)
+		(size 0.3 0.3)
+		(layers "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.32 0.3) (xy -0.32 -0.65) (xy 0.31 -0.65) (xy 0.31 -0.25) (xy 0.61 -0.25) (xy 0.61 0.3)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "50a399f4-89b3-47bb-98b9-9b57e9e0c07e")
+	)
+	(pad "" smd custom
+		(at 1.2 0.45)
+		(size 0.3 0.3)
+		(layers "F.Paste")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.32 -0.3) (xy -0.32 0.65) (xy 0.31 0.65) (xy 0.31 0.25) (xy 0.61 0.25) (xy 0.61 -0.3)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3cb430f5-3fda-4047-ba97-2ec9cf72c821")
+	)
+	(pad "1" smd custom
+		(at -0.7 0)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy 0.83 -1.15) (xy 0.83 1.15) (xy -0.85 1.15) (xy -0.85 0.75) (xy -1.15 0.75) (xy -1.15 -0.75)
+					(xy -0.85 -0.75) (xy -0.85 -1.15)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "39de5dd3-b1ce-4280-9bac-d1a3df72f41d")
+	)
+	(pad "2" smd custom
+		(at 1.2 0)
+		(size 0.3 0.3)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0)
+		(zone_connect 2)
+		(options
+			(clearance outline)
+			(anchor rect)
+		)
+		(primitives
+			(gr_poly
+				(pts
+					(xy -0.37 -1.15) (xy 0.36 -1.15) (xy 0.36 -0.75) (xy 0.66 -0.75) (xy 0.66 0.75) (xy 0.36 0.75)
+					(xy 0.36 1.15) (xy -0.37 1.15)
+				)
+				(width 0)
+				(fill yes)
+			)
+		)
+		(uuid "3671cf76-6a8b-4aa6-935f-5873c646f0a4")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/lib/3dmodels/OSRAM_E3030.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
