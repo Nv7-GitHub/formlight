@@ -22,7 +22,7 @@ def place(fpn,ref,val,x,y,rot,m,fields):
     return fp
 for ref,s,i,x,y,a in leds(): place('OSRAM_E3030_GW-QSLPS1',ref,'GW QSLPS1.PM 5000K',x,y,a,s//53,{**dict(LCSC=LCSC,MPN=MPN,Manufacturer='ams OSRAM'),'FT Rotation Offset':'180','FT Position Offset':'0.26,0'})   # JLC's library part is turned 180 and its origin is 0.26 mm off centre
 part={}
-for d in (J1,J2,J3,TH): part[d['ref']]=place(d['fp'],d['ref'],d['val'],d['x'],d['y'],d['rot'],None,{k:d[k] for k in ('LCSC','MPN','Manufacturer')})
+for d in (J1,J2,J3,TH): part[d['ref']]=place(d['fp'],d['ref'],d['val'],d['x'],d['y'],d['rot'],None,{**{k:d[k] for k in ('LCSC','MPN','Manufacturer')},**({'FT Rotation Offset':'180'} if d is J3 else {})})   # cancels the export plugin's 180 rule for JST PH
 for n,pts in json.load(open('build/copper.json')):
     z=P.ZONE(b); z.SetLayer(P.F_Cu); z.SetNet(nets[pin[n] if n[0]=='D' else n]); o=z.Outline(); o.NewOutline()
     for x,y in pts: o.Append(V(x,y))

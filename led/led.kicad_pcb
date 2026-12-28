@@ -73851,6 +73851,17 @@
 				)
 			)
 		)
+		(property "FT Rotation Offset" "180"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f185aa00-e4d7-47c9-a794-13e09d88de06")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/a4982731-c207-5aa1-b966-8d9bcdaa2a76")
 		(sheetname "/")
 		(sheetfile "led.kicad_sch")
