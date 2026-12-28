@@ -7,6 +7,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); N=sys.arg
 MONO,EXO,CHAKRA='Space Mono','Exo 2','Chakra Petch'
 OX,TEXT={'driver':(30,[
   ('FORMLIGHT',EXO,31.9,16.15,1.35),('2027r1',CHAKRA,3.5,103,1.2),('NTC1',MONO,42,103.25,1.2),('NTC2',MONO,3.4,8.5,1.3),
+  ('RESET',MONO,3.45,99.92,1.1),('BOOT',MONO,9.6,99.92,1.1),
   ('BATT+',MONO,25.85,11.2,1.3),('BATT-',MONO,39.7,8.72,1.2),
   ('LED1-',MONO,46.05,21.56,.98),('LED1+',MONO,46.05,22.69,.98),('LED2-',MONO,46.05,61.31,.98),('LED2+',MONO,46.05,62.44,.98)]),
  'led':(20,[
@@ -15,6 +16,11 @@ OX,TEXT={'driver':(30,[
 b=P.LoadBoard(F)
 old=[f for f in b.GetFootprints() if f.GetReference().startswith('FID')]+[d for d in b.GetDrawings() if d.GetClass()=='PCB_TEXT' and d.GetLayer()==P.F_SilkS]
 for q in old: b.Delete(q)
+if N=='driver':   # ground stitching vias under RESET would cut the letters: two move down a row, one goes
+    mv={(2.2,99.7):(1.55,101.),(3.5,99.7):(2.85,101.),(4.8,99.7):None}
+    for v in [t for t in b.GetTracks() if t.Type()==P.PCB_VIA_T and t.GetNetname()=='GND']:
+        k=(round(v.GetPosition().x/1e6-OX,2),round(v.GetPosition().y/1e6-OX,2))
+        if k in mv: v.SetPosition(P.VECTOR2I(*(P.FromMM(c+OX) for c in mv[k]))) if mv[k] else b.Delete(v)
 P.ZONE_FILLER(b).Fill(b.Zones()); P.SaveBoard(F,b); base=open(F).read().rstrip(); assert base.endswith(')')
 def write(items):   # the python API cannot set a font face, so the texts are written into the file
     s=''.join(f'\t(gr_text "{t}"\n\t\t(at {x:.4f} {y:.4f} 0)\n\t\t(layer "F.SilkS")\n\t\t(uuid "{uuid.uuid5(uuid.NAMESPACE_URL,N+t)}")\n\t\t(effects (font (face "{face}") (size {h:.4f} {h:.4f}) (thickness {h*.15:.4f}) (bold yes)))\n\t)\n' for t,face,x,y,h in items)
