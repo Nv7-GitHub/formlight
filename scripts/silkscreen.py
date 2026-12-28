@@ -7,7 +7,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); N=sys.arg
 MONO,EXO,CHAKRA='Space Mono','Exo 2','Chakra Petch'
 OX,TEXT={'driver':(30,[
   ('FORMLIGHT',EXO,31.9,16.15,1.35),('2027r1',CHAKRA,3.5,103,1.2),('NTC1',MONO,42,103.25,1.2),('NTC2',MONO,3.4,8.5,1.3),
-  ('RESET',MONO,3.45,99.92,1.1),('BOOT',MONO,9.6,99.92,1.1),
+  ('RESET',MONO,3.45,99.92,1.1),('BOOT',MONO,9.6,99.92,1.1),('1',MONO,9.3,102.75,1.1),('9',MONO,28.1,102.75,1.1),
   ('BATT+',MONO,25.85,11.2,1.3),('BATT-',MONO,39.7,8.72,1.2),
   ('LED1-',MONO,46.05,21.56,.98),('LED1+',MONO,46.05,22.69,.98),('LED2-',MONO,46.05,61.31,.98),('LED2+',MONO,46.05,62.44,.98)]),
  'led':(20,[
