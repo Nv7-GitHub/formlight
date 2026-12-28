@@ -25,7 +25,7 @@ EX={ # extended parts: symbol, value, footprint, LCSC, MPN, manufacturer
 'HOLE':('Mechanical:MountingHole_Pad','M3','MountingHole:MountingHole_3.2mm_M3_Pad_Via','','',''),
 'FID':('Mechanical:Fiducial','Fiducial','Fiducial:Fiducial_1mm_Mask2mm','','','')}
 CHK={RES+'0402,33Ω':'C25105',RES+'0402,4.7kΩ':'C25900',RES+'0402,10kΩ':'C25744',RES+'0402,100Ω':'C25076',RES+'0402,1kΩ':'C11702',RES+'0402,0Ω':'C17168',RES+'0402,56kΩ':'C25796',
-RES+'0603,2.2Ω':'C22939',RES+'0603,10Ω':'C22859',RES+'0603,100kΩ':'C25803',RES+'0603,4.99kΩ':'C23046',CAP+'0402,100nF':'C1525',CAP+'0402,10nF':'C15195',CAP+'0402,1uF':'C52923',CAP+'0805,100nF':'C28233',
+RES+'0603,2.2Ω':'C22939',RES+'0603,100Ω':'C22775',RES+'0603,100kΩ':'C25803',RES+'0603,4.99kΩ':'C23046',CAP+'0402,100nF':'C1525',CAP+'0402,10nF':'C15195',CAP+'0402,1uF':'C52923',CAP+'0805,100nF':'C28233',
 CAP+'0805,10uF':'C15850',CAP+'0805,22uF':'C45783','PCM_JLCPCB-Inductors:Ferrite,0603,(2)':'C14709','PCM_JLCPCB-Diodes:LED,0603,Red':'C2286','PCM_JLCPCB-Connectors_Buttons:Tactile Button, 160gf, 12V, 50mA, 4.0mm':'C720477'}
 
 VOLT={'CHV':'100V','CBULK':'80V'}
@@ -97,11 +97,11 @@ part(RES+'0603,100kΩ','R1',46,16.5); part(RES+'0603,4.99kΩ','R2',46,19.5); gnd
 text('14S, 46-58.8V\\nFuse, BMS and antispark are external',44,10.5)
 # ---------------- 5 V
 box('5V REGULATOR',8,27,56,20)
-rail('+BATT',11,36); W((11,36),(12,36)); part(RES+'0603,10Ω','R3',13.5,36,90); W((15,36),(29,36)); bank(['CHV',CAP+'0805,100nF'],['C6','C7'],17,36,4); L('VIN_5V',23,36)
+rail('+BATT',11,36); W((11,36),(12,36)); part(RES+'0603,100Ω','R3',13.5,36,90); W((15,36),(29,36)); bank(['CHV',CAP+'0805,100nF'],['C6','C7'],17,36,4); L('VIN_5V',23,36)
 part('BUCK','U1',33,39,at=(0,-5.8),just='c'); W((29,37),(28,37),(28,36)); nc(29,39); nc(29,40); W((29,42),(28,42),(28,44),(33,44)); gnd(33,44)
 nc(37,40); W((37,41),(39,41)); part(RES+'0402,56kΩ','R4',39,42.5); gnd(39,44); W((37,36),(41,36)); L('SW_5V',37.5,36); part('L5V','L1',42.5,36,90,at=(0,-1.9)); W((44,36),(60,36)); W((37,38),(46,38),(46,36))
 bank(CAP+'0805,22uF',['C8','C9','C10'],49,36,4); rail('+5V',60,36)
-text('PFM, 750mA peak, 300mA max\\n10Ω keeps plug-in spikes under the 68V rating',41,29.5)
+text('PFM, 750mA peak, 300mA max\\n100Ω keeps plug-in spikes under the 68V rating',41,29.5)
 # ---------------- 3.3 V
 box('3.3V REGULATOR',8,48,56,17)
 rail('+5V',12,55); W((12,55),(21,55)); part(CAP+'0805,10uF','C11',16,56.5); gnd(16,58); part('LDO','U2',24,55,at=(0,-3.2),just='c'); gnd(24,58)

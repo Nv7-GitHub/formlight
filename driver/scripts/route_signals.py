@@ -48,8 +48,9 @@ for l,q in json.load(open('build/keep.json')):
                 s=r[0]
                 for a,c in zip(r,r[1:]+[None]):
                     if c!=a+1: L.append(('C',0,s/10-.01,j/10-.01,a/10+.01,j/10+.01,w)); s=c
-for y in YL: L+=[('C',0,32.8,y+5.2,35.5,y+13.8,999.),('C',0,34.7,y-21.6,37.55,y-11.5,999.),('C',0,37.5,y-15.5,39.4,y-11.4,999.),('C',1,29.8,y+1,35.4,y+9,40.),('C',0,22.1,y+1.45,31.6,y+9.05,60.),('C',0,36.5,y-1.0,40.6,y+.1,20.)]   # last two: 1 mm away from the switch node and the bootstrap
-L+=[('C',1,22.6,78.4,40.4,84.3,999.),('C',1,22.6,44.6,40.4,57.8,25.),('C',1,30,.4,43,16,25.)]   # battery + feeds to each phase
+for y in YL: L+=[('C',0,32.8,y+5.2,35.5,y+13.8,999.),('C',0,34.4,y-21.9,37.55,y-11.3,999.),('C',0,37.5,y-15.5,39.7,y-11.3,999.),('C',1,29.8,y+1,35.4,y+9,40.),('C',0,22.1,y+1.45,31.6,y+9.05,60.),('C',0,36.5,y-1.0,40.6,y+.1,20.)]   # last two: 1 mm away from the switch node and the bootstrap
+L+=[('C',1,17.5,78.4,40.4,84.3,999.),('C',1,35.5,71.6,40.7,84.3,999.),('C',1,35.5,31.8,40.7,44.6,999.),('C',1,22.6,44.6,40.4,57.8,25.),('C',1,6.6,.4,29.4,16,25.)]   # battery + feeds to each phase
+L.append(('C',0,.3,17.4,6.35,80.,999.))   # left edge strip is ground; signals go under the inductors
 L.append(('C',1,.4,.4,50,110,1.15))   # slight preference for the top layer
 open('build/route.in','w').write('\n'.join(' '.join(map(str,q)) for q in L))
 subprocess.run(['clang','-O2','-w','-o','build/router','scripts/router.c'],check=True)

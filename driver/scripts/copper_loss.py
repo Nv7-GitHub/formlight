@@ -4,7 +4,7 @@ import os,sys,json
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl, pcbnew as P
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 b=P.LoadBoard('driver.kicad_pcb'); W,H,g=50,110.5,.2; nx,ny=int(W/g),int(H/g+.5); rho=1.72e-8*(1+.0039*40)
-LY=[P.F_Cu,P.In1_Cu,P.In2_Cu,P.B_Cu]; T=dict(zip(LY,(35e-6,15.2e-6,15.2e-6,35e-6))); GAP=(.2104e-3,1.065e-3,.2104e-3); VA=np.pi*.3e-3*20e-6
+LY=[P.F_Cu,P.In1_Cu,P.In2_Cu,P.B_Cu]; T=dict(zip(LY,(35e-6,15.2e-6,15.2e-6,35e-6))); GAP=(.2104e-3,1.065e-3,.2104e-3); VA=lambda t:np.pi*t.GetDrill()/1e9*20e-6; VIA={}   # via wall: 20 um plating
 I=float(os.environ.get('ILED',19)); VB=float(os.environ.get('VBAT',46)); D=44/VB; IB=I*D
 xs=(np.arange(nx)+.5)*g; ys=(np.arange(ny)+.5)*g; XX,YY=np.meshgrid(xs,ys)
 def fill(poly):
@@ -46,7 +46,7 @@ def solve(net,src,ref,label):
             q=[idx[k][j,i] for j,i in ring if idx[k][j,i]>=0]
             if q: got.append((k,q))
         for (k0,q0),(k1,q1) in zip(got,got[1:]):
-            R=rho*sum(GAP[k0:k1])/VA; n=max(len(q0),len(q1)); q0=(q0*n)[:n]; q1=(q1*n)[:n]; add(np.array(q0),np.array(q1),np.full(n,1/R/n)); vl.append((q0,q1,1/R/n,x,y))
+            R=rho*sum(GAP[k0:k1])/VA(t); n=max(len(q0),len(q1)); q0=(q0*n)[:n]; q1=(q1*n)[:n]; add(np.array(q0),np.array(q1),np.full(n,1/R/n)); vl.append((q0,q1,1/R/n,x,y))
     rhs=np.zeros(tot)
     for i,k in enumerate(keys):
         q=np.unique(np.concatenate([idx[0][box(p)] for p in pads(*k)])); q=q[q>=0]; add(q,np.full(len(q),N+i),np.full(len(q),50.)); rhs[N+i]=src[k]
@@ -57,7 +57,8 @@ def solve(net,src,ref,label):
     for k,l in enumerate(LY):
         U=np.where(m[k],V[np.where(m[k],idx[k],0)],np.nan); G=T[l]/rho
         gx=np.nan_to_num(np.diff(U,axis=1))*G/g; gy=np.nan_to_num(np.diff(U,axis=0))*G/g; a=np.zeros((ny,nx)); a[:,:-1]+=gx**2; a[:-1]+=gy**2; J.append(np.sqrt(a))
-    iv=sorted((abs(sum((V[a]-V[c])*G for a,c in zip(q0,q1))),round(x,1),round(y,1)) for q0,q1,G,x,y in vl)
+    iv=sorted((abs(sum((V[a]-V[c])*G for a,c in zip(q0,q1))),round(x,3),round(y,3)) for q0,q1,G,x,y in vl)
+    VIA[net]=iv
     print(f'{label:26s} loss {loss:5.2f} W | '+', '.join(f'{k[0]} {V[N+i]*1e3:+.1f} mV' for i,k in enumerate(keys) if k!=ref)+f' vs {ref[0]} | hottest via {iv[-1] if iv else None}, vias {len(iv)} | 99.5% A/mm top {np.percentile(J[0][m[0]],99.5):.1f}'+(f' bottom {np.percentile(J[3][m[3]],99.5):.1f}' if m[3].any() else ''))
     return loss,J,V[N:]
 tot=0; sumJ=[np.zeros((ny,nx)) for _ in LY]
@@ -68,6 +69,8 @@ print(f'{I} A per module, battery {VB} V, {2*IB:.1f} A from the battery')
 for n,s,r,l in runs:
     q,J,_=solve(n,s,r,l); tot+=q; sumJ=[np.maximum(a,c) for a,c in zip(sumJ,J)]
 print(f'total copper loss {tot:.2f} W of {2*I*44:.0f} W = {tot/(2*I*44)*100:.2f} %')
+over={n:[v for v in iv if v[0]>1] for n,iv in VIA.items()}; json.dump(VIA,open('build/vias.json','w'),default=float)
+print('vias over 1 A:',{n:len(o) for n,o in over.items() if o} or 'none')
 try:
     from PIL import Image
     im=[]

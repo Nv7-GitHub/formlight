@@ -26,6 +26,12 @@ for s in SEG:
             if w>2*s[4] and line(*s[:4],w,s[5],s[6]): s[7].SetWidth(MM(w)); s[4]=w/2; break
         L=math.hypot(s[2]-s[0],s[3]-s[1]); wid.setdefault(s[5],{}).setdefault(round(2*s[4],2),0); wid[s[5]][round(2*s[4],2)]+=L
 print('supply trace length by width:',{k:{w:round(l) for w,l in sorted(v.items())} for k,v in wid.items()})
+for s in [s for s in SEG if s[6]!=2 and math.hypot(s[2]-s[0],s[3]-s[1])<.16]:   # router stubs with a free end
+    held=lambda x,y:any(o is not s and o[5]==s[5] and (o[6]==2 or s[6]==o[6]) and dps(x,y,o)<.03 for o in SEG) or any(a[4]==s[5] and a[0]<=x<=a[2] and a[1]<=y<=a[3] for a in PAD)
+    if not(held(s[0],s[1]) and held(s[2],s[3])): b.Remove(s[7]); SEG.remove(s)
+for y in (19,22.5,26,36,40,55,58.5,62,66,76):   # tie the left edge strip to ground so it fills
+    for x in (3.4,2.4,4.4,1.4,5.4):
+        if hole(x,y) and ok(x,y,.25,'GND',2,.2): via(x,y); break
 P.ZONE_FILLER(b).Fill(b.Zones())
 Z={l:[z.GetFilledPolysList(l) for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname()=='GND' and z.IsOnLayer(l)] for l in (F,B,P.In1_Cu)}
 hit=lambda l,x,y,m=0:any(q.Contains(V(x,y),-1,m) for q in Z[l])
@@ -35,6 +41,13 @@ for j in range(int(110/1.3)):
     for i in range(int(50/1.3)):
         x,y=.9+i*1.3+(j%2)*.65,.9+j*1.3
         if hit(F,x,y) and hit(B,x,y) and hole(x,y) and ok(x,y,.25,'GND',2,.2) and all(hit(F,x+a,y+c) for a,c in((.25,0),(-.25,0),(0,.25),(0,-.25))) and all(math.hypot(x-s[0],y-s[1])>1.0 for s in SEG if s[6]==2) and not any(a[4]=='GND' and a[5]==0 and a[0]-.27<x<a[2]+.27 and a[1]-.27<y<a[3]+.27 for a in PAD): via(x,y); n+=1
+# big empty ground areas over battery copper: one via at least every 2.5 mm, farthest spots first
+G=[(s[0],s[1]) for s in SEG if s[6]==2 and s[5]=='GND']+[((a[0]+a[2])/2,(a[1]+a[3])/2) for a in PAD if a[5]==2 and a[4]=='GND']; far=0
+C=[(x,y) for x in (.7+.4*i for i in range(122)) for y in (.7+.4*j for j in range(273)) if all(hit(F,x+a,y+c) for a,c in((0,0),(.35,0),(-.35,0),(0,.35),(0,-.35))) and hole(x,y) and ok(x,y,.25,'GND',2,.2)]
+D=[min(math.hypot(x-a,y-c) for a,c in G) for x,y in C]
+while D and max(D)>2.5:
+    i=D.index(max(D)); x,y=C[i]; via(x,y); far+=1; D=[min(d,math.hypot(x-a,y-c)) for d,(a,c) in zip(D,C)]
+print('extra stitching in open ground',far)
 # islands of top or bottom ground without any via or through hole
 m=0; bad=[]
 for l in (F,B):

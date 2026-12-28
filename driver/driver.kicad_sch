@@ -9935,7 +9935,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "PCM_JLCPCB-Resistors:0603,10Ω"
+		(symbol "PCM_JLCPCB-Resistors:0603,100Ω"
 			(pin_numbers
 				(hide yes)
 			)
@@ -9958,7 +9958,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "10Ω"
+			(property "Value" "100Ω"
 				(at 0 0 90)
 				(show_name no)
 				(do_not_autoplace yes)
@@ -9979,7 +9979,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010130_UNI-ROYAL-Uniroyal-Elec-0603WAF100JT5E_C22859.pdf"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF1000T5E_C22775.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -9990,7 +9990,7 @@
 					)
 				)
 			)
-			(property "Description" "100mW Thick Film Resistors 75V ±1% ±400ppm/°C 10Ω 0603 Chip Resistor - Surface Mount ROHS"
+			(property "Description" "100mW Thick Film Resistors 75V ±1% ±200ppm/°C 100Ω 0603 Chip Resistor - Surface Mount ROHS"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10001,7 +10001,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C22859"
+			(property "LCSC" "C22775"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10012,7 +10012,7 @@
 					)
 				)
 			)
-			(property "Stock" "5764851"
+			(property "Stock" "8202320"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10100,7 +10100,7 @@
 					)
 				)
 			)
-			(property "Part" "0603WAF100JT5E"
+			(property "Part" "0603WAF1000T5E"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10111,7 +10111,7 @@
 					)
 				)
 			)
-			(property "Resistance" "10Ω"
+			(property "Resistance" "100Ω"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10177,7 +10177,7 @@
 					)
 				)
 			)
-			(property "Temperature Coefficient" "±400ppm/°C"
+			(property "Temperature Coefficient" "±200ppm/°C"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -10199,7 +10199,7 @@
 					)
 				)
 			)
-			(symbol "0603,10Ω_0_1"
+			(symbol "0603,100Ω_0_1"
 				(rectangle
 					(start -1.016 2.54)
 					(end 1.016 -2.54)
@@ -10212,7 +10212,7 @@
 					)
 				)
 			)
-			(symbol "0603,10Ω_1_1"
+			(symbol "0603,100Ω_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 1.27)
@@ -13019,7 +13019,7 @@
 		)
 		(uuid "8cc14265-d26a-5c3a-8492-292563458dd9")
 	)
-	(text "PFM, 750mA peak, 300mA max\n10Ω keeps plug-in spikes under the 68V rating"
+	(text "PFM, 750mA peak, 300mA max\n100Ω keeps plug-in spikes under the 68V rating"
 		(exclude_from_sim no)
 		(at 104.14 74.93 0)
 		(effects
@@ -19770,7 +19770,7 @@
 		)
 	)
 	(symbol
-		(lib_id "PCM_JLCPCB-Resistors:0603,10Ω")
+		(lib_id "PCM_JLCPCB-Resistors:0603,100Ω")
 		(at 34.29 91.44 90)
 		(unit 1)
 		(body_style 1)
@@ -19790,7 +19790,7 @@
 				)
 			)
 		)
-		(property "Value" "10Ω"
+		(property "Value" "100Ω"
 			(at 34.29 91.44 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19831,7 +19831,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22859"
+		(property "LCSC" "C22775"
 			(at 34.29 91.44 0)
 			(hide yes)
 			(show_name no)
