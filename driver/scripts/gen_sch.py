@@ -22,8 +22,7 @@ EX={ # extended parts: symbol, value, footprint, LCSC, MPN, manufacturer
 'TERM':('Connector_Generic:Conn_01x01','TS34031','driver:XFCN_TS34031','C481441','TS34031','XFCN'),
 'SWD':('Connector:Conn_ARM_SWD_TagConnect_TC2030-NL','TC2030-NL','Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical','','',''),
 'UART':('Connector_Generic:Conn_01x02','UART','Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical','','',''),
-'HOLE':('Mechanical:MountingHole_Pad','M3','MountingHole:MountingHole_3.2mm_M3_Pad_Via','','',''),
-'FID':('Mechanical:Fiducial','Fiducial','Fiducial:Fiducial_1mm_Mask2mm','','','')}
+'HOLE':('Mechanical:MountingHole_Pad','M3','MountingHole:MountingHole_3.2mm_M3_Pad_Via','','','')}
 CHK={RES+'0402,33Ω':'C25105',RES+'0402,4.7kΩ':'C25900',RES+'0402,10kΩ':'C25744',RES+'0402,100Ω':'C25076',RES+'0402,1kΩ':'C11702',RES+'0402,0Ω':'C17168',RES+'0402,56kΩ':'C25796',
 RES+'0603,2.2Ω':'C22939',RES+'0603,100Ω':'C22775',RES+'0603,100kΩ':'C25803',RES+'0603,4.99kΩ':'C23046',CAP+'0402,100nF':'C1525',CAP+'0402,10nF':'C15195',CAP+'0402,1uF':'C52923',CAP+'0805,100nF':'C28233',
 CAP+'0805,10uF':'C15850',CAP+'0805,22uF':'C45783','PCM_JLCPCB-Inductors:Ferrite,0603,(2)':'C14709','PCM_JLCPCB-Diodes:LED,0603,Red':'C2286','PCM_JLCPCB-Connectors_Buttons:Tactile Button, 160gf, 12V, 50mA, 4.0mm':'C720477'}
@@ -115,7 +114,6 @@ rail('+3.3VA',42,71); part(RES+'0402,10kΩ','R35',42,72.5); part('NTC','TH1',42,
 # ---------------- mounting, ERC flags
 for i in range(4): part('HOLE',f'H{i+1}',10+i*2.5,94.5,bom=False,at=(0,-1.9),just='c',showval=False)
 for i in range(4): nc(10+i*2.5,95.5)   # screws stay isolated: no net on the mounting holes
-for i in range(3): part('FID',f'FID{i+1}',10+i*3.5,102,bom=False,at=(0,-1.5),just='c',showval=False)
 box('ERC FLAGS',22,92,42,15)
 for i,n in enumerate(('+BATT','+5V','+3.3VA','GND')): x=26+i*7; rail(n,x,97) if n!='GND' else gnd(x,97); W((x,97),(x+3,97)); part('power:PWR_FLAG','_',x+3,97)
 for i,n in enumerate(('VIN_5V','VCC1','VCC2')): x=25+i*7; W((x,103),(x+4,103)); L(n,x,103); part('power:PWR_FLAG','_',x+4,103)

@@ -14,7 +14,6 @@ for nm,p in cu:
     P=Polygon(p); x0,y0,x1,y1=P.bounds; i,j=np.searchsorted(c,[x0,x1]); e,f=np.searchsorted(c,[y0,y1])
     lab[e:f,i:j][contains_xy(P,X[e:f,i:j],Y[e:f,i:j])]=names.index(nm)
 for x,y in HOLES: lab[(X-x)**2+(Y-y)**2<HKO**2]=-1
-for x,y in FIDS: lab[(X-x)**2+(Y-y)**2<1.25**2]=-1
 hole=np.zeros_like(lab,bool)
 for x,y in HOLES: hole|=(X-x)**2+(Y-y)**2<1.1**2
 ix=np.arange(n).reshape(NY,N); sh=(lab[:,1:]==lab[:,:-1])&(lab[:,1:]>=0); sv=(lab[1:]==lab[:-1])&(lab[1:]>=0)

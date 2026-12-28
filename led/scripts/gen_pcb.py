@@ -44,13 +44,6 @@ for i,(x,y) in enumerate(HOLES):
     fp=P.FootprintLoad(hl,'MountingHole_2.2mm_M2'); fp.SetFPID(P.LIB_ID('MountingHole','MountingHole_2.2mm_M2')); fp.SetReference(f'H{i+1}'); b.Add(fp); fp.SetPosition(V(x,y))
     fp.SetAttributes(P.FP_BOARD_ONLY|P.FP_EXCLUDE_FROM_BOM|P.FP_EXCLUDE_FROM_POS_FILES); fp.Reference().SetVisible(False); fp.Reference().SetLayer(P.F_Fab); fp.Value().SetLayer(P.F_Fab)
     for p in fp.Pads(): p.SetLocalClearance(MM(HKO-1.1))
-for i,(x,y) in enumerate(FIDS):
-    fp=P.FootprintLoad(hl.replace('MountingHole','Fiducial'),'Fiducial_1mm_Mask2mm'); fp.SetFPID(P.LIB_ID('Fiducial','Fiducial_1mm_Mask2mm')); fp.SetReference(f'FID{i+1}'); b.Add(fp); fp.SetPosition(V(x,y))
-    fp.SetAttributes(P.FP_SMD|P.FP_BOARD_ONLY|P.FP_EXCLUDE_FROM_BOM|P.FP_EXCLUDE_FROM_POS_FILES); fp.Reference().SetVisible(False); fp.Reference().SetLayer(P.F_Fab)
-def text(t,x,y,size,rot=0):
-    o=P.PCB_TEXT(b); o.SetText(t); o.SetPosition(V(x,y)); o.SetLayer(P.F_SilkS); o.SetTextSize(P.VECTOR2I(MM(size),MM(size))); o.SetTextThickness(MM(max(.15,size*.16))); o.SetTextAngleDegrees(rot); b.Add(o)
-text('LED -',5.2,12.6,2); text('LED +',155.4,46.5,1.8); text('44V 17.5A',154.9,66,1.0)
-text('NTC',5.4,48,1.2); text('formlight LED A',2.6,67,1.0,90); text('7S106P  5000K',4.6,67.0,1.0,90)
 def shape(k):
     s=P.PCB_SHAPE(b,k); s.SetLayer(P.Edge_Cuts); s.SetWidth(MM(.1)); return s
 # Top edge butts against the other module (same board rotated 180 deg), so its two corners are square.

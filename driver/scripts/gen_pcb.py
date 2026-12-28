@@ -44,8 +44,6 @@ PH={'L#01':(12.4,0,90),'U#01':(gx,gy,0),
 'R#07':(39.6,-13.53,90),'U#02':(32.95,-20.88,180),'C#14':(30.2,-18.54,0)}
 for i,yl in enumerate(YL): rel({k.replace('#',str(i+1)):v for k,v in PH.items()},0,yl,POS)
 POS['TH1']=(32.4,YL[1]+6.95,90)   # ground leg in the PGND pour, 1 mm from the GaN
-POS.update({'FID1':(33.5,YL[0]-14,0),'FID2':(48.6,102.8,0),'FID3':(1.9,H-8.3,0)})
-LAB=[('BATT +',17.6,9.4,.8),('-',43.9,7.0,.8),('NTC2',3.6,8.2,.8),('NTC1',41.7,H-7.4,.8)]+[(f'LED{i+1} {c}',46.05,yl+o,.8) for i,yl in enumerate(YL) for c,o in (('-',-8.7),('+',-7.55))]
 g=lambda x,k:[i for i in x if isinstance(i,list) and i[0]==k]
 t=parse(open('build/driver.net').read()); b=P.NewBoard('driver.kicad_pcb'); b.SetCopperLayerCount(4); pin={}; nets={}
 for n in g(g(t,'nets')[0],'net'):
@@ -70,13 +68,11 @@ for c in g(g(t,'components')[0],'comp'):
         if ref in r_: fp.SetField(k,v); q=fp.GetField(k); q.SetVisible(False); q.SetLayer(P.F_Fab)
     if 'exclude_from_bom' in pr: fp.SetExcludedFromBOM(True)
     if 'dnp' in pr: fp.SetDNP(True)
-    if ref[0] in 'HJ' or 'FID' in ref: fp.SetExcludedFromPosFiles(ref[0]=='H' or 'FID' in ref or ref in('J6','J7'))
+    if ref[0] in 'HJ': fp.SetExcludedFromPosFiles(ref[0]=='H' or ref in('J6','J7'))
     if ref[0]=='H': [p.SetLocalClearance(MM(.8)) for p in fp.Pads()]   # isolated screws: 4 mm radius free of other copper on every layer
     if ref=='J6': [p.SetLocalClearance(MM(.4)) for p in fp.Pads() if not p.GetNumber()]
     big=ref[0] in 'UL' or ref in ('C1','C2','C3','C4','D1','SW1','SW2'); T=fp.Reference(); T.SetTextSize(P.VECTOR2I(MM(.8),MM(.8))); T.SetTextThickness(MM(.13)); T.SetLayer(P.F_Fab)
     fp.Value().SetLayer(P.F_Fab); fps[ref]=fp
-def text(s,x,y,h=1.2,rot=0):
-    o=P.PCB_TEXT(b); o.SetText(s); o.SetPosition(V(x,y)); o.SetLayer(P.F_SilkS); o.SetTextSize(P.VECTOR2I(MM(h),MM(h))); o.SetTextThickness(MM(max(.15,h*.16))); o.SetTextAngleDegrees(rot); b.Add(o)
 def seg(a,c,m=None):
     s=P.PCB_SHAPE(b,P.SHAPE_T_ARC if m else P.SHAPE_T_SEGMENT); s.SetLayer(P.Edge_Cuts); s.SetWidth(MM(.1))
     s.SetArcGeometry(V(*a),V(*m),V(*c)) if m else (s.SetStart(V(*a)),s.SetEnd(V(*c))); b.Add(s)
@@ -85,7 +81,7 @@ seg((R,0),(W-R,0)); seg((W-R,0),(W,R),(W-k,k)); seg((W,R),(W,H-R)); seg((W,H-R),
 for l in (P.In1_Cu,P.In2_Cu):
     z=P.ZONE(b); z.SetLayer(l); z.SetNet(nets['GND']); o=z.Outline(); o.NewOutline(); [o.Append(V(*q)) for q in ((4,.5),(W-4,.5),(W-.5,4),(W-.5,H-4),(W-4,H-.5),(4,H-.5),(.5,H-4),(.5,4))]
     z.SetLocalClearance(MM(.35)); z.SetMinThickness(MM(.2)); z.SetZoneName('GND plane'); b.Add(z)
-ds=b.GetDesignSettings(); [text(*q) for q in LAB]; ds.m_MinClearance=MM(.15); ds.m_TrackMinWidth=MM(.15); ds.m_CopperEdgeClearance=MM(.3); ds.m_ViasMinSize=MM(.45); ds.m_MinThroughDrill=MM(.2); ds.m_HoleClearance=MM(.25); ds.SetAuxOrigin(V(0,H)); ds.SetBoardThickness(MM(1.6))
+ds=b.GetDesignSettings(); ds.m_MinClearance=MM(.15); ds.m_TrackMinWidth=MM(.15); ds.m_CopperEdgeClearance=MM(.3); ds.m_ViasMinSize=MM(.45); ds.m_MinThroughDrill=MM(.2); ds.m_HoleClearance=MM(.25); ds.SetAuxOrigin(V(0,H)); ds.SetBoardThickness(MM(1.6))
 b.BuildConnectivity(); P.ZONE_FILLER(b).Fill(b.Zones()); tot=sum(f.GetCourtyard(P.F_CrtYd).Area() for f in fps.values())/1e12; print('courtyard area %.0f mm2 = %.0f%% of 50x%.1f'%(tot,tot/W/H*100,H)); P.SaveBoard('driver.kicad_pcb',b)
 import json; pj=json.load(open('driver.kicad_pro')); pj.setdefault('board',{}).setdefault('design_settings',{}).setdefault('rules',{}).update(dict(min_clearance=.15,min_track_width=.15,min_copper_edge_clearance=.3,min_via_diameter=.45,min_through_hole_diameter=.2,min_hole_clearance=.25,min_via_annular_width=.1)); json.dump(pj,open('driver.kicad_pro','w'),indent=2)
 L=lambda n,th:f'(layer "{n}" (type "copper") (thickness {th}))'; D=lambda i,k,th,m,e:f'(layer "dielectric {i}" (type "{k}") (thickness {th}) (material "{m}") (epsilon_r {e}) (loss_tangent 0.02))'
