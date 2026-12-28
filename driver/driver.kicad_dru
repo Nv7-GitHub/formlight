@@ -3,3 +3,8 @@
 (rule "M3 pads reach the board edge"
   (condition "A.memberOfFootprint('H*') || B.memberOfFootprint('H*')")
   (constraint edge_clearance (min -0.05mm)))
+
+# J6 is only bare pads. Its plug's wide part is about 9 mm up, above J3, so their outlines may overlap.
+(rule "TC2030 beside the 9-pin connector"
+	(condition "A.Reference == 'J6' && B.Reference == 'J3'")
+	(constraint courtyard_clearance (min -1mm)))
